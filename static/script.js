@@ -1,6 +1,6 @@
 function predictTraffic() {
 
-    // Get all values from webpage
+    // Get values from form
     let day = document.getElementById("day").value;
     let hour = document.getElementById("hour").value;
     let temp = document.getElementById("temp").value;
@@ -12,7 +12,7 @@ function predictTraffic() {
     let truckCount = document.getElementById("truckCount").value;
 
 
-    // Check empty fields
+    // Check empty inputs
     if (
         day === "" ||
         hour === "" ||
@@ -31,7 +31,7 @@ function predictTraffic() {
     }
 
 
-    // Show loading message
+    // Show loading
     document.getElementById("result").innerHTML =
         "⏳ Predicting traffic...";
 
@@ -61,36 +61,42 @@ function predictTraffic() {
 
     })
 
+
+    // Convert response
     .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Server Error");
+        }
 
         return response.json();
 
     })
 
+
+    // Display prediction
     .then(data => {
 
         console.log("Flask Response:", data);
 
         if (data.error) {
-
-            document.getElementById("result").innerHTML =
-                "❌ Error: " + data.error;
-
-            return;
+            throw new Error(data.error);
         }
-
 
         document.getElementById("result").innerHTML =
             "🚦 Traffic Status : " + data.traffic;
 
     })
 
+
+    // Handle errors
     .catch(error => {
 
         console.error("Prediction Error:", error);
 
         document.getElementById("result").innerHTML =
-            "❌ Prediction Failed";
+            "❌ Prediction Failed<br>" +
+            "<small>" + error.message + "</small>";
 
     });
 

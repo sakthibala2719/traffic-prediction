@@ -633,7 +633,7 @@ function predictTraffic() {
     let busCount = document.getElementById("busCount").value;
 
     let truckCount = document.getElementById("truckCount").value;
-
+}
 
     // ==========================
     // Check Empty Inputs
@@ -749,5 +749,3 @@ function predictTraffic() {
             "<small>" + error.message + "</small>";
 
     });
-
-}
