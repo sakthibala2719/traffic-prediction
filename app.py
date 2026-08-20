@@ -1,128 +1,191 @@
 from flask import Flask, render_template, request, jsonify
-import joblib
+from ultralytics import YOLO
+import os
 
 app = Flask(__name__)
 
-# ==========================
-# Load ML Model
-# ==========================
+# =========================================
+# UPLOAD FOLDER
+# =========================================
 
-model = joblib.load("model/traffic_model.pkl")
+UPLOAD_FOLDER = "uploads"
 
-# Load Label Encoders
-label_encoders = joblib.load("model/label_encoders.pkl")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 
-# ==========================
-# Home Page
-# ==========================
+# =========================================
+# LOAD YOLO MODEL
+# =========================================
+
+model = YOLO("yolo11n.pt")
+
+
+# =========================================
+# HOME PAGE
+# =========================================
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# ==========================
-# Prediction API
-# ==========================
+# =========================================
+# ANALYZE IMAGE
+# =========================================
 
-@app.route("/predict", methods=["POST"])
-def predict():
+@app.route("/analyze", methods=["POST"])
+def analyze():
 
-    try:
-
-        # Get data from JavaScript
-        data = request.get_json()
-
-        # ==========================
-        # Get Input Values
-        # ==========================
-
-        day = data["day"]
-        hour = int(data["hour"])
-        temperature = int(data["temp"])
-
-        car_count = int(data["carCount"])
-        bike_count = int(data["bikeCount"])
-        bus_count = int(data["busCount"])
-        truck_count = int(data["truckCount"])
-
-        weather = data["weather"]
-
-
-        # ==========================
-        # Encode Day
-        # ==========================
-
-        day_encoder = label_encoders["Day"]
-
-        day_value = day_encoder.transform([day])[0]
-
-
-        # ==========================
-        # Encode Weather
-        # ==========================
-
-        weather_encoder = label_encoders["Weather"]
-
-        weather_value = weather_encoder.transform([weather])[0]
-
-
-        # ==========================
-        # Prepare Model Input
-        # ==========================
-
-        input_data = [[
-            hour,
-            temperature,
-            car_count,
-            bike_count,
-            bus_count,
-            truck_count,
-            weather_value,
-            day_value
-        ]]
-
-
-        # ==========================
-        # Make Prediction
-        # ==========================
-
-        prediction = model.predict(input_data)
-
-        result = prediction[0]
-
-
-        # ==========================
-        # Convert Prediction
-        # ==========================
-
-        traffic_encoder = label_encoders["Traffic Situation"]
-
-        traffic = traffic_encoder.inverse_transform([result])[0]
-
-
-        # ==========================
-        # Send Result
-        # ==========================
+    # Check image
+    if "image" not in request.files:
 
         return jsonify({
-            "traffic": traffic
-        })
+            "error": "No image uploaded"
+        }), 400
 
 
-    except Exception as e:
+    image = request.files["image"]
 
-        print("ERROR:", e)
+
+    # Check filename
+    if image.filename == "":
 
         return jsonify({
-            "error": str(e)
-        }), 500
+            "error": "No image selected"
+        }), 400
 
 
-# ==========================
-# Run Flask
-# ==========================
+    # Save image
+    filepath = os.path.join(
+        app.config["UPLOAD_FOLDER"],
+        image.filename
+    )
+
+    image.save(filepath)
+
+
+    print("Image received:", image.filename)
+
+
+    # =========================================
+    # YOLO DETECTION
+    # =========================================
+
+    results = model(filepath)
+
+
+    # Vehicle counters
+
+    vehicle_count = 0
+
+    cars = 0
+    motorcycles = 0
+    buses = 0
+    trucks = 0
+
+
+    # =========================================
+    # COUNT VEHICLES
+    # =========================================
+
+    for result in results:
+
+        for box in result.boxes:
+
+            class_id = int(box.cls[0])
+
+
+            if class_id == 2:
+
+                cars += 1
+                vehicle_count += 1
+
+
+            elif class_id == 3:
+
+                motorcycles += 1
+                vehicle_count += 1
+
+
+            elif class_id == 5:
+
+                buses += 1
+                vehicle_count += 1
+
+
+            elif class_id == 7:
+
+                trucks += 1
+                vehicle_count += 1
+
+
+    # =========================================
+    # TRAFFIC LEVEL
+    # =========================================
+
+    if vehicle_count <= 3:
+
+        traffic_level = "LOW"
+
+    elif vehicle_count <= 7:
+
+        traffic_level = "MEDIUM"
+
+    else:
+
+        traffic_level = "HIGH"
+
+
+    # =========================================
+    # PRINT RESULT
+    # =========================================
+
+    print("Cars:", cars)
+    print("Motorcycles:", motorcycles)
+    print("Buses:", buses)
+    print("Trucks:", trucks)
+    print("Total vehicles:", vehicle_count)
+    print("Traffic level:", traffic_level)
+
+
+    # =========================================
+    # SEND RESULT TO FRONTEND
+    # =========================================
+
+    return jsonify({
+
+        "traffic_level": traffic_level,
+
+        "total_vehicles": vehicle_count,
+
+        "cars": cars,
+
+        "motorcycles": motorcycles,
+
+        "buses": buses,
+
+        "trucks": trucks
+
+    })
+
+
+# =========================================
+# APPLICATION START
+# =========================================
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+
+    port = int(
+        os.environ.get(
+            "PORT",
+            5000
+        )
+    )
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=True
+    )

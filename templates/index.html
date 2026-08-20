@@ -5,664 +5,685 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AI Traffic Prediction System</title>
+    <title>AI Traffic Vision</title>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="stylesheet" href="/static/animation.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
     <!-- Leaflet Map CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        rel="stylesheet">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
 
 </head>
 
-
 <body>
 
-
-<!-- Navigation Bar -->
-
-<nav>
-
-    <div class="logo">
-        <i class="fas fa-traffic-light"></i>
-        AI Traffic
+    <!-- Background traffic animation -->
+    <div class="traffic-background">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
     </div>
 
 
-    <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Dashboard</a></li>
-        <li><a href="#">Analytics</a></li>
-        <li><a href="#">Prediction</a></li>
-        <li><a href="#about">About</a></li>
-    </ul>
+    <!-- ================= NAVIGATION ================= -->
 
-</nav>
+    <header class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                TV
+            </div>
+
+            <div>
+                <h2>Traffic Vision</h2>
+                <p>AI Traffic Intelligence</p>
+            </div>
+
+        </div>
+
+
+        <nav class="nav-links">
+            <a href="#analysis">Analysis</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#map-section">Traffic Map</a>
+            <a href="#about">About</a>
+        </nav>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            System Online
+
+        </div>
+
+    </header>
 
 
 
-<!-- Hero Section -->
+    <!-- ================= MAIN ================= -->
 
-<section class="hero">
+    <main>
 
-    <div class="left">
 
-        <h1>
-            Smart Traffic Prediction
-        </h1>
+        <!-- ================= HERO ================= -->
 
+        <section class="hero">
+
+            <div class="hero-label">
+                COMPUTER VISION SYSTEM
+            </div>
+
+            <h1>
+                Intelligent Traffic
+                <span>Analysis</span>
+            </h1>
+
+            <p>
+                Analyze road traffic using AI-powered image recognition
+                and obtain real-time vehicle and traffic-level insights.
+            </p>
+
+        </section>
+
+
+
+        <!-- ================= ANALYSIS ================= -->
+
+        <section id="analysis" class="analysis-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Traffic Image Analysis
+                    </h2>
+
+                    <p>
+                        Upload a road image for intelligent traffic detection.
+                    </p>
+
+                </div>
+
+                <span class="section-tag">
+                    AI VISION
+                </span>
+
+            </div>
+
+
+            <div class="analysis-grid">
+
+
+                <!-- IMAGE PANEL -->
+
+                <div class="card upload-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Road Image
+                            </h3>
+
+                            <p>
+                                Select an image containing road traffic.
+                            </p>
+
+                        </div>
+
+                        <div class="card-icon">
+                            IMG
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="upload-area"
+                        id="uploadArea"
+                    >
+
+                        <div class="upload-icon">
+                            ↑
+                        </div>
+
+                        <h3>
+                            Upload Traffic Image
+                        </h3>
+
+                        <p>
+                            JPG, JPEG or PNG images
+                        </p>
+
+
+                        <label
+                            for="imageInput"
+                            class="choose-button"
+                        >
+                            Choose Image
+                        </label>
+
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept="image/*"
+                        >
+
+
+                        <img
+                            id="preview"
+                            alt="Selected traffic image"
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="analyzeButton"
+                        class="analyze-button"
+                        type="button"
+                    >
+
+                        <span class="button-icon">
+                            ◉
+                        </span>
+
+                        <span class="button-text">
+                            Analyze Traffic
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- RESULT PANEL -->
+
+                <div class="card result-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Traffic Assessment
+                            </h3>
+
+                            <p>
+                                AI detection result
+                            </p>
+
+                        </div>
+
+                        <div class="result-indicator">
+                            LIVE
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="result"
+                        class="result-area"
+                    >
+
+                        <div class="waiting-state">
+
+                            <div class="waiting-icon">
+                                —
+                            </div>
+
+                            <h3>
+                                Awaiting Analysis
+                            </h3>
+
+                            <p>
+                                Upload an image and start the analysis
+                                to view the traffic assessment.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section
+            id="analytics"
+            class="analytics-section"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Traffic Analytics
+                    </h2>
+
+                    <p>
+                        Vehicle detection overview from the latest analysis.
+                    </p>
+
+                </div>
+
+                <span class="section-tag">
+                    INSIGHTS
+                </span>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+
+                <!-- VEHICLE SUMMARY -->
+
+                <div class="card summary-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Detection Summary
+                            </h3>
+
+                            <p>
+                                Detected vehicle categories
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="vehicle-grid">
+
+
+                        <div class="vehicle-box">
+
+                            <span class="vehicle-label">
+                                TOTAL
+                            </span>
+
+                            <strong id="totalVehicles">
+                                —
+                            </strong>
+
+                            <small>
+                                Vehicles
+                            </small>
+
+                        </div>
+
+
+                        <div class="vehicle-box">
+
+                            <span class="vehicle-label">
+                                CARS
+                            </span>
+
+                            <strong id="carsCount">
+                                —
+                            </strong>
+
+                            <small>
+                                Cars
+                            </small>
+
+                        </div>
+
+
+                        <div class="vehicle-box">
+
+                            <span class="vehicle-label">
+                                MOTORCYCLES
+                            </span>
+
+                            <strong id="motorcyclesCount">
+                                —
+                            </strong>
+
+                            <small>
+                                Motorcycles
+                            </small>
+
+                        </div>
+
+
+                        <div class="vehicle-box">
+
+                            <span class="vehicle-label">
+                                BUSES
+                            </span>
+
+                            <strong id="busesCount">
+                                —
+                            </strong>
+
+                            <small>
+                                Buses
+                            </small>
+
+                        </div>
+
+
+                        <div class="vehicle-box">
+
+                            <span class="vehicle-label">
+                                TRUCKS
+                            </span>
+
+                            <strong id="trucksCount">
+                                —
+                            </strong>
+
+                            <small>
+                                Trucks
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CHART -->
+
+                <div class="card chart-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Vehicle Distribution
+                            </h3>
+
+                            <p>
+                                Current detection breakdown
+                            </p>
+
+                        </div>
+
+                        <span class="chart-status">
+                            READY
+                        </span>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="vehicleChart">
+                        </canvas>
+
+
+                        <div
+                            class="chart-empty"
+                            id="chartEmpty"
+                        >
+
+                            <span>
+                                CHART
+                            </span>
+
+                            <p>
+                                Run an analysis to populate the chart.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MAP ================= -->
+
+        <section
+            id="map-section"
+            class="map-section"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>
+                        Traffic Monitoring Map
+                    </h2>
+
+                    <p>
+                        Traffic intelligence and location monitoring.
+                    </p>
+
+                </div>
+
+                <span class="section-tag">
+                    MAP
+                </span>
+
+            </div>
+
+
+            <div class="card map-card">
+
+                <div class="map-header">
+
+                    <div>
+
+                        <h3>
+                            Traffic Monitoring Area
+                        </h3>
+
+                        <p>
+                            Interactive traffic visualization
+                        </p>
+
+                    </div>
+
+                    <div class="map-status">
+                        MAP READY
+                    </div>
+
+                </div>
+
+
+                <!-- REAL INTERACTIVE MAP -->
+
+                <div
+                    id="trafficMap"
+                    class="traffic-map"
+                ></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+        <!-- ================= ABOUT DEVELOPER ================= -->
+
+<section id="about" class="about-section">
+
+    <div class="section-heading">
+
+        <div>
+            <h2>About the Developer</h2>
+            <p>Developer information</p>
+        </div>
+
+        <span class="section-tag">
+            DEVELOPER
+        </span>
+
+    </div>
+
+    <div class="about-card">
+
+        <div class="about-item">
+
+            <span class="about-label">
+                NAME
+            </span>
+
+            <h3>
+                SAKTHI &COPY;
+            </h3>
+
+        </div>
+
+
+        <div class="about-item">
+
+            <span class="about-label">
+                DEPARTMENT
+            </span>
+
+            <h3>
+                CSE - AI & ML
+            </h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <div>
+
+            <strong>
+                Traffic Vision
+            </strong>
+
+            <span>
+                AI Traffic Intelligence System
+            </span>
+
+        </div>
 
         <p>
-            Predict road congestion using Artificial Intelligence
-            and Machine Learning.
+            Intelligent analysis powered by computer vision.
         </p>
 
+    </footer>
 
-        <button>
-            <i class="fas fa-robot"></i>
-            Predict Now
-        </button>
 
 
-    </div>
+    <!-- ================= JAVASCRIPT ================= -->
 
+    <!-- Chart.js -->
 
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
 
-    <div class="right">
 
-        <img src="{{ url_for('static', filename='fortuner.jpg') }}"
-             alt="Traffic Vehicle">
+    <!-- Leaflet.js -->
 
-    </div>
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
 
 
-</section>
+    <!-- Your JavaScript -->
 
+    <script
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
 
 
 
+    <!-- ================= TRAFFIC MAP ================= -->
 
-<!-- Dashboard Section -->
+    <script>
 
-<section class="dashboard">
+        // Create map
+        const map = L.map("trafficMap").setView(
+            [13.0827, 80.2707],
+            12
+        );
 
 
-<div class="card">
+        // OpenStreetMap
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                maxZoom: 19,
 
-<i class="fas fa-road"></i>
+                attribution:
+                    "&copy; OpenStreetMap contributors"
+            }
+        ).addTo(map);
 
-<h3>Road Status</h3>
 
-<h2>Normal</h2>
+        // Traffic monitoring marker
+        const marker = L.marker(
+            [13.0827, 80.2707]
+        ).addTo(map);
 
-</div>
 
+        // Marker popup
+        marker.bindPopup(`
 
+            <div>
 
-<div class="card">
+                <b>
+                    Traffic Monitoring Point
+                </b>
 
-<i class="fas fa-cloud-sun"></i>
+                <br>
 
-<h3>Weather</h3>
+                Chennai
 
-<h2>Sunny</h2>
+                <br>
 
-</div>
+                Status: Monitoring
 
+            </div>
 
+        `);
 
-<div class="card">
 
-<i class="fas fa-chart-line"></i>
+        // Open popup
+        marker.openPopup();
 
-<h3>Traffic Volume</h3>
+    </script>
 
-<h2>1245</h2>
-
-</div>
-
-
-
-<div class="card">
-
-<i class="fas fa-clock"></i>
-
-<h3>Current Time</h3>
-
-<h2 id="clock">
-00:00
-</h2>
-
-</div>
-
-
-</section>
-
-
-
-
-
-<!-- Prediction Section -->
-
-
-<section class="prediction">
-
-
-<h2>
-Traffic Prediction
-</h2>
-
-
-
-<form>
-
-
-<div class="input-box">
-
-<label>Day</label>
-
-<select id="day">
-
-<option>Monday</option>
-<option>Tuesday</option>
-<option>Wednesday</option>
-<option>Thursday</option>
-<option>Friday</option>
-<option>Saturday</option>
-<option>Sunday</option>
-
-</select>
-
-</div>
-<div class="input-box">
-
-    <label>Car Count</label>
-
-    <input
-        type="number"
-        id="carCount"
-        min="0"
-        placeholder="Enter car count"
-    >
-
-</div>
-
-
-<div class="input-box">
-
-    <label>Bike Count</label>
-
-    <input
-        type="number"
-        id="bikeCount"
-        min="0"
-        placeholder="Enter bike count"
-    >
-
-</div>
-
-
-<div class="input-box">
-
-    <label>Bus Count</label>
-
-    <input
-        type="number"
-        id="busCount"
-        min="0"
-        placeholder="Enter bus count"
-    >
-
-</div>
-<div class="input-box">
-
-    <label>Truck Count</label>
-
-    <input
-        type="number"
-        id="truckCount"
-        min="0"
-        placeholder="Enter truck count"
-    >
-
-</div>
-
-
-
-
-<div class="input-box">
-
-<label>Hour</label>
-
-<input type="number" id="hour" min="0" max="23">
-
-</div>
-
-
-
-
-<div class="input-box">
-
-<label>Temperature</label>
-
-<input type="number" id="temp">
-
-</div>
-
-
-
-
-<div class="input-box">
-
-<label>Weather</label>
-
-
-<select id="weather">
-
-<option>Sunny</option>
-<option>Cloudy</option>
-<option>Rain</option>
-<option>Fog</option>
-
-
-</select>
-
-
-</div>
-
-
-
-<button type="button" onclick="predictTraffic()">
-
-Predict Traffic
-
-</button>
-
-
-</form>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- Result Section -->
-
-
-<section class="result">
-
-<h2>
-Prediction Result
-</h2>
-
-
-<div id="result">
-
-Waiting for prediction...
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- Live Map -->
-
-
-<section class="map">
-
-
-<h2>
-
-<i class="fas fa-map-marked-alt"></i>
-
-Live Traffic Map
-
-</h2>
-
-
-<div id="map"></div>
-
-
-</section>
-
-
-
-
-
-
-
-
-<!-- Smart Traffic Light -->
-
-
-<section class="traffic-light-section">
-
-
-<h2>
-🚦 Smart Traffic Signal
-</h2>
-
-
-
-<div class="traffic-light">
-
-
-<div class="light red active"></div>
-
-<div class="light yellow"></div>
-
-<div class="light green"></div>
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-<!-- Weather Information -->
-
-
-<section class="weather-section">
-
-
-<h2>
-🌦 Live Weather Information
-</h2>
-
-
-
-<div class="weather-card">
-
-
-<div class="weather-icon" id="weatherIcon">
-
-☀️
-
-</div>
-
-
-
-<div class="weather-details">
-
-
-<h3 id="weatherTitle">
-Sunny
-</h3>
-
-
-<p>
-Temperature :
-<span id="weatherTemp">
-30°C
-</span>
-</p>
-
-
-<p>
-Humidity :
-<span id="humidity">
-65%
-</span>
-</p>
-
-
-<p>
-Wind Speed :
-<span id="wind">
-12 km/h
-</span>
-</p>
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-</section>
-
-
-
-
-
-
-
-
-<!-- Traffic Statistics -->
-
-
-<section class="stats-section">
-
-
-<h2>
-📊 Live Traffic Statistics
-</h2>
-
-
-
-<div class="stats-container">
-
-
-<div class="stat-card">
-
-<h3>
-🚗 Vehicles
-</h3>
-
-<h1 id="vehicles">
-1450
-</h1>
-
-
-</div>
-
-
-
-
-<div class="stat-card">
-
-<h3>
-🚦 Congestion
-</h3>
-
-<h1 id="congestion">
-68%
-</h1>
-
-
-</div>
-
-
-
-
-
-<div class="stat-card">
-
-<h3>
-🚑 Accidents
-</h3>
-
-<h1 id="accidents">
-2
-</h1>
-
-
-</div>
-
-
-
-
-
-<div class="stat-card">
-
-<h3>
-⚡ Avg Speed
-</h3>
-
-<h1 id="speed">
-42 km/h
-</h1>
-
-
-</div>
-
-
-
-</div>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- Chart -->
-
-
-<section class="chart">
-
-
-<h2>
-
-<i class="fas fa-chart-area"></i>
-
-Traffic Analytics
-
-</h2>
-
-
-<canvas id="trafficChart"></canvas>
-
-
-</section>
-
-
-
-
-
-
-
-
-<!-- Moving Cars Animation -->
-
-
-<section class="road">
-
-<div class="car car1"></div>
-
-<div class="car car2"></div>
-
-<div class="car car3"></div>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- About Section -->
-
-
-<section class="about" id="about">
-
-
-<fieldset>
-
-
-<legend>
-About the developer's
-</legend>
-
-
-<p>
-Created by:
-<br>
-SAKTHI &copy;
-<br>
-ANISH
-<br>
-ASWIN
-<br>
-ASHWANTH
-<br>
-FEROLIN
-</p>
-
-
-
-</fieldset>
-
-
-</section>
-
-
-
-
-
-
-
-<!-- Footer -->
-
-
-<footer>
-
-AI Traffic Prediction System © 2026
-
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<!-- Leaflet Map Library (must come first) -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- Your JavaScript files -->
-<script src="/static/script.js"></script>
-<script src="/static/chart.js"></script>
-<script src="/static/map.js"></script>
-<script src="/static/trafficlight.js"></script>
-<script src="/static/weather.js"></script>
-<script src="/static/stats.js"></script>
-
-</body>
-</html>
 
 </body>
 
