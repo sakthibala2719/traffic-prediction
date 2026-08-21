@@ -2,3 +2,8 @@ Flask
 ultralytics
 gunicorn
 opencv-python-headless
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
